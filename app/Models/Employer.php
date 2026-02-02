@@ -9,6 +9,8 @@ class Employer extends Model
 {
     /** @use HasFactory<\Database\Factories\EmployerFactory> */
     use HasFactory;
+    // Allow mass assignment
+    protected $fillable = ['name']; // add other columns if needed: ['name','email','website','logo']
 
     public function jobs()
     {

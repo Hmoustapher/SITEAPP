@@ -4,12 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Job extends Model
 {
     use HasFactory;
-    protected $table = 'job_listings';
-    protected $fillable = ['title', 'salary']; // important for Job::create()
+
+    protected $fillable = ['title', 'salary', 'employer_id'];
+
     public function employer()
     {
         return $this->belongsTo(Employer::class);
@@ -19,10 +21,9 @@ class Job extends Model
     {
         return $this->belongsToMany(
             Tag::class,
-            'job_listing_tag',   // pivot table
-            'job_listing_id',    // foreign key in pivot
-            'tag_id'             // related key in pivot
+            'job_listing_tag',
+            'job_listing_id',
+            'tag_id'
         );
     }
-
 }

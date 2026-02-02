@@ -16,10 +16,6 @@
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="flex h-16 items-center justify-between">
                     <div class="flex items-center">
-                        <div class="shrink-0">
-                            <img src="https://laracasts.com/images/logo/logo-triangle.svg" alt="Your Company"
-                                class="size-8" />
-                        </div>
                         <div class="hidden md:block">
                             <div class="ml-10 flex items-baseline space-x-4">
                                 <x-nav-link href='/' :active="request()->is('/')">
@@ -36,32 +32,18 @@
                         </div>
                     </div>
                     <div class="hidden md:block">
-                        <div class="ml-4 flex items-center md:ml-6">
-                            <button type="button"
-                                class="relative rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500">
-                                <span class="absolute -inset-1.5"></span>
-                                <span class="sr-only">View notifications</span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                    data-slot="icon" aria-hidden="true" class="size-6">
-                                    <path
-                                        d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </button>
+                        <div class="ml-4 flex items-center md:ml-6 space-x-4">
+                            @guest
+                                <x-nav-link a href="/login" :active="request()->is('login')">Log in</x-nav-link>
+                                <x-nav-link href="/register" :active="request()->is('register')">Register</x-nav-link>
+                            @endguest
 
-                            <!-- Profile dropdown -->
-                            <el-dropdown class="relative ml-3">
-                                <button
-                                    class="relative flex max-w-xs items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
-                                    <span class="absolute -inset-1.5"></span>
-                                    <span class="sr-only">Open user menu</span>
-                                    <img src="https://images.pexels.com/photos/15721596/pexels-photo-15721596.jpeg"
-                                        alt=""
-                                        class="size-8 rounded-full outline -outline-offset-1 outline-white/10" />
-                                </button>
+                            @auth
+                                <form action="">
+                                    <x-form-button>Log Out</x-form-button>
+                                </form>
+                            @endauth
 
-
-                            </el-dropdown>
                         </div>
                     </div>
                     <div class="-mr-2 flex md:hidden">
@@ -102,38 +84,27 @@
 
                 </div>
                 <div class="border-t border-white/10 pt-4 pb-3">
-                    <div class="flex items-center px-5">
-                        <div class="shrink-0">
-                            <img src="https://images.pexels.com/photos/15721596/pexels-photo-15721596.jpeg"
-                                alt=""
-                                class="size-10 rounded-full outline -outline-offset-1 outline-white/10" />
-                        </div>
-                        <div class="ml-3">
-                            <div class="text-base/5 font-medium text-white">Tom Cook</div>
-                            <div class="text-sm font-medium text-gray-400">tom@example.com</div>
-                        </div>
-                        <button type="button"
-                            class="relative ml-auto shrink-0 rounded-full p-1 text-gray-400 hover:text-white focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500">
-                            <span class="absolute -inset-1.5"></span>
-                            <span class="sr-only">View notifications</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                data-slot="icon" aria-hidden="true" class="size-6">
-                                <path
-                                    d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"
-                                    stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                        </button>
+                    <div class="flex items-center px-5 space-x-4">
+                        <a href="/login" class="text-sm font-semibold text-white">Login</a>
+                        <a href="/register" class="text-sm font-semibold text-white">Register</a>
                     </div>
 
                 </div>
             </el-disclosure>
         </nav>
 
-        <header class="relative bg-white shadow-sm">
-            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                <h1 class="text-3xl font-bold tracking-tight text-gray-900">{{ $heading }}</h1>
+        <header class="bg-white shadow-sm">
+            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8
+                flex items-center justify-between">
+
+                <h1 class="text-3xl font-bold tracking-tight text-gray-900">
+                    {{ $heading }}
+                </h1>
+                <x-button href="/jobs/create">Create Job</x-button>
+
             </div>
         </header>
+
         <main>
             <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
                 {{ $slot }}
