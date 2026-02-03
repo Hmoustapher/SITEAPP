@@ -16,3 +16,4 @@ Route::view('/login-success', 'auth.registration-success')->name('login.success'
 
 Route::get('/login', [SessionController::class, 'create'])->name('login');
 Route::post('/login', [SessionController::class, 'store'])->name('login.store');
+Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');

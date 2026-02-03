@@ -13,7 +13,7 @@
 
                 <div>
                     <x-form-label for="email">Email</x-form-label>
-                    <x-form-input id="email" name="email" type="email" required />
+                    <x-form-input id="email" name="email" type="email" :value="old('email')" required />
                     <x-form-error name="email" />
                 </div>
 

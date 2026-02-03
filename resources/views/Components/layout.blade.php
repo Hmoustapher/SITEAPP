@@ -33,17 +33,16 @@
                     </div>
                     <div class="hidden md:block">
                         <div class="ml-4 flex items-center md:ml-6 space-x-4">
-                            @guest
-                                <x-nav-link a href="/login" :active="request()->is('login')">Log in</x-nav-link>
-                                <x-nav-link href="/register" :active="request()->is('register')">Register</x-nav-link>
-                            @endguest
-
                             @auth
-                                <form action="">
-                                    <x-form-button>Log Out</x-form-button>
+                                <form method="POST" action="{{ route('logout') }}" class="inline">
+                                    @csrf
+                                    <button type="submit" class="text-sm font-semibold text-white hover:text-gray-200">Logout</button>
                                 </form>
                             @endauth
-
+                            @guest
+                                <a href="/login" class="text-sm font-semibold text-white hover:text-gray-200">Login</a>
+                                <a href="/register" class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500">Register</a>
+                            @endguest
                         </div>
                     </div>
                     <div class="-mr-2 flex md:hidden">
@@ -85,8 +84,16 @@
                 </div>
                 <div class="border-t border-white/10 pt-4 pb-3">
                     <div class="flex items-center px-5 space-x-4">
-                        <a href="/login" class="text-sm font-semibold text-white">Login</a>
-                        <a href="/register" class="text-sm font-semibold text-white">Register</a>
+                        @auth
+                            <form method="POST" action="{{ route('logout') }}" class="inline">
+                                @csrf
+                                <button type="submit" class="text-sm font-semibold text-white">Logout</button>
+                            </form>
+                        @endauth
+                        @guest
+                            <a href="/login" class="text-sm font-semibold text-white">Login</a>
+                            <a href="/register" class="text-sm font-semibold text-white">Register</a>
+                        @endguest
                     </div>
 
                 </div>
