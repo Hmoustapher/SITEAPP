@@ -36,12 +36,14 @@
                             @auth
                                 <form method="POST" action="{{ route('logout') }}" class="inline">
                                     @csrf
-                                    <button type="submit" class="text-sm font-semibold text-white hover:text-gray-200">Logout</button>
+                                    <button type="submit"
+                                        class="text-sm font-semibold text-white hover:text-gray-200">Logout</button>
                                 </form>
                             @endauth
                             @guest
                                 <a href="/login" class="text-sm font-semibold text-white hover:text-gray-200">Login</a>
-                                <a href="/register" class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500">Register</a>
+                                <a href="/register"
+                                    class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500">Register</a>
                             @endguest
                         </div>
                     </div>

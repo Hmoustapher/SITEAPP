@@ -13,10 +13,13 @@ class JobSeeder extends Seeder
      */
     public function run(): void
     {
-        $employers = ['Acme Inc.', 'Tech Solutions', 'Global Corp', 'StartUp Labs', 'Enterprise Ltd'];
-        
-        foreach ($employers as $name) {
-            Employer::firstOrCreate(['name' => $name]);
+        $employerNames = ['Acme Inc.', 'Tech Solutions', 'Global Corp', 'StartUp Labs', 'Enterprise Ltd'];
+
+        foreach ($employerNames as $name) {
+            Employer::firstOrCreate(
+                ['name' => $name],
+                ['user_id' => null]
+            );
         }
 
         $jobs = [

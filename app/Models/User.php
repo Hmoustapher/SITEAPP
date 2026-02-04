@@ -47,4 +47,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Companies this user is an employee of
+    public function employers()
+    {
+        return $this->belongsToMany(Employer::class, 'employer_user');
+    }
+
+    // Companies owned by this user
+    public function ownedEmployers()
+    {
+        return $this->hasMany(Employer::class);
+    }
 }
