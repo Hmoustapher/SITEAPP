@@ -46,6 +46,7 @@ class DatabaseSeeder extends Seeder
         // Run job seeder
         $this->call([
             JobSeeder::class,
+            JobListingSeeder::class,
         ]);
     }
 }
