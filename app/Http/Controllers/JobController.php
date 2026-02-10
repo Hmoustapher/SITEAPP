@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Job;
 use App\Models\Employer;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class JobController extends Controller
@@ -57,20 +59,32 @@ class JobController extends Controller
         return view('jobs.show', ['job' => $job]);
     }
 
-    public function edit(Job $job)
-    {
-        // Authorize: user must be an employee of the employer
-        $this->authorize('update', $job);
+   public function edit(Job $job)
+{
+    // Authorize: user must be an employee of the employer
+    $this->authorize('edit', $job);
 
-        $user = auth()->user();
-        $employers = $user ? $user->employers : collect();
-        return view('jobs.edit', ['job' => $job, 'employers' => $employers]);
-    }
-
+    $user = auth()->user();
+    $employers = $user ? $user->employers : collect();
+    return view('jobs.edit', ['job' => $job, 'employers' => $employers]);
+}
     public function update(Job $job)
     {
         // Authorize: user must be an employee of the employer
-        $this->authorize('update', $job);
+        $this->authorize('edit', $job);
+
+        request()->validate([
+            'title' => ['required', 'min:3'],
+            'salary' => ['required', 'numeric']
+        ]);
+
+        $job->update([
+            'title' => request('title'),
+            'salary' => request('salary')
+        ]);
+
+        return redirect()->route('jobs.show', $job->id);
+    }
 
         request()->validate([
             'title' => ['required', 'min:3'],

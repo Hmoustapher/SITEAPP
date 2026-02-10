@@ -28,7 +28,7 @@ class SessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect('/login-success');
+        return redirect()->route('home');
     }
 
     public function destroy()

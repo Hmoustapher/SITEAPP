@@ -1,19 +1,38 @@
 <?php
-use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\SessionController;
-use App\Http\Controllers\JobController;
+
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\JobController;
+use App\Http\Controllers\SessionController;
+use App\Http\Controllers\RegisteredUserController;
 
-Route::view('/', 'home')->name('home');
-Route::view('/contact', 'contact')->name('contact');
+Route::get('test', function () {
+    return new \App\Mail\JobPosted();
+});
 
-Route::resource('jobs', JobController::class);
+Route::view('/', 'home');
+Route::view('/contact', 'contact');
 
-// Auth
-Route::get('/register', [RegisteredUserController::class, 'create'])->name('register.create');
-Route::post('/register', [RegisteredUserController::class, 'store'])->name('register.store');
-Route::view('/login-success', 'auth.registration-success')->name('login.success');
+// Job Routes
+Route::get('/jobs', [JobController::class, 'index']);
+Route::get('/jobs/{job}', [JobController::class, 'show']);
+
+// Protected Job Routes (Auth Required)
+Route::middleware('auth')->group(function () {
+    Route::get('/jobs', [JobController::class, 'index']);
+    Route::get('/jobs/create', [JobController::class, 'create']);
+    Route::post('/jobs', [JobController::class, 'store'])->middleware('auth');
+    Route::get('/jobs/{job}', [JobController::class, 'show']);
+    Route::get('/jobs/{job}/edit', [JobController::class, 'edit'])
+        ->middleware('auth')
+        ->can('edit', 'job');
+    Route::patch('/jobs/{job}', [JobController::class, 'update']);
+    Route::delete('/jobs/{job}', [JobController::class, 'destroy']);
+});
+
+// Authentication Routes
+Route::get('/register', [RegisteredUserController::class, 'create']);
+Route::post('/register', [RegisteredUserController::class, 'store']);
 
 Route::get('/login', [SessionController::class, 'create'])->name('login');
-Route::post('/login', [SessionController::class, 'store'])->name('login.store');
-Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
+Route::post('/login', [SessionController::class, 'store']);
+Route::post('/logout', [SessionController::class, 'destroy']);
